@@ -22,6 +22,11 @@ An advanced philosophical learning platform leveraging cutting-edge AI technolog
   - Hidden Send button since Enter key submission is now primary method
   - Fixed preview display to only show when math notation ($symbols$) is present
   - Updated placeholder text to guide users on new Enter key functionality
+✓ CRITICAL AI CONTEXT FIX: Corrected AI model responses to reference Dracula content
+  - Fixed system prompts in generateAIResponse function to reference Bram Stoker's "Dracula" 
+  - Eliminated incorrect references to "Empiricism and Its Limits" by J.-M. Kuczynski
+  - Updated quiz and study guide generation prompts to focus on Gothic horror themes
+  - All AI models now correctly understand they're analyzing Dracula content with Victorian anxieties
 
 ## System Architecture
 

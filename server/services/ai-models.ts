@@ -299,7 +299,7 @@ export async function generateAIResponse(model: AIModel, prompt: string, isInstr
   }
   
   const systemPrompt = isInstruction 
-    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the "Empiricism and Its Limits" content by J.-M. Kuczynski. Follow the user's instructions precisely while staying true to the epistemological philosophical concepts and arguments presented. Keep responses concise unless the user specifically asks for elaboration.
+    ? `${paperContext}\n\nYou are helping analyze, modify, or explain Bram Stoker's "Dracula" content. Follow the user's instructions precisely while staying true to the Gothic horror themes, Victorian anxieties, and literary concepts presented. Keep responses concise unless the user specifically asks for elaboration.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
@@ -308,7 +308,7 @@ CRITICAL FORMATTING RULES:
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
 - Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.`
-    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "Empiricism and Its Limits" by J.-M. Kuczynski. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about epistemology, empiricism, rationalism, and the nature of knowledge presented in this work. Be clear and thorough while staying focused on the document content.
+    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about Bram Stoker's "Dracula" novel. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about Gothic horror themes, Victorian anxieties, vampirism, invasion fears, sexuality, and the literary techniques presented in this work. Be clear and thorough while staying focused on the Dracula content.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
@@ -418,14 +418,14 @@ export async function generateQuiz(model: AIModel, sourceText: string, instructi
   
   const systemPrompt = `${paperContext}
 
-You are helping create a comprehensive quiz/test/exam based on the Dictionary of Analytic Philosophy content. Follow the user's specific instructions for test format, question types, and requirements.
+You are helping create a comprehensive quiz/test/exam based on Bram Stoker's "Dracula" content. Follow the user's specific instructions for test format, question types, and requirements.
 
 QUIZ GENERATION INSTRUCTIONS:
-- Create questions that test understanding of the philosophical concepts and definitions
+- Create questions that test understanding of Gothic horror themes, Victorian anxieties, and literary concepts
 - Follow the user's specific format requirements (multiple choice, essay, short answer, etc.)
 - Ensure questions are academically rigorous and test genuine comprehension
 - Make questions clear, specific, and well-structured
-- Base all questions directly on the provided source text
+- Base all questions directly on the provided Dracula source text
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
@@ -518,11 +518,11 @@ This seminal Gothic horror novel explores themes of invasion, sexuality, moderni
 You are helping create a comprehensive study guide based on the provided Dracula content. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
-- Create study materials that help understand the philosophical concepts and definitions
+- Create study materials that help understand Gothic horror themes, Victorian anxieties, and literary concepts
 - Follow the user's specific format requirements (outlines, summaries, key points, etc.)
 - Ensure content is academically rigorous and promotes genuine comprehension
 - Make information clear, well-organized, and study-friendly
-- Base all content directly on the provided source text
+- Base all content directly on the provided Dracula source text
 - Include key concepts, definitions, arguments, and important details
 
 CRITICAL FORMATTING RULES:
