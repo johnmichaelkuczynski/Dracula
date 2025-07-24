@@ -3,9 +3,9 @@ import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
 export interface IStorage {
-  createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
-  getChatMessages(): Promise<ChatMessage[]>;
-  clearChatMessages(): Promise<void>;
+  createChatMessage(message: InsertChatMessage, sessionKey?: string): Promise<ChatMessage>;
+  getChatMessages(sessionKey?: string): Promise<ChatMessage[]>;
+  clearChatMessages(sessionKey?: string): Promise<void>;
   createInstruction(instruction: InsertInstruction): Promise<Instruction>;
   getInstructions(): Promise<Instruction[]>;
   createRewrite(rewrite: InsertRewrite): Promise<Rewrite>;
@@ -53,7 +53,7 @@ export interface IStorage {
 }
 
 export class MemStorage implements IStorage {
-  private chatMessages: Map<number, ChatMessage>;
+  private chatMessages: Map<string, Map<number, ChatMessage>>;
   private instructions: Map<number, Instruction>;
   private rewrites: Map<number, Rewrite>;
   private quizzes: Map<number, Quiz>;
@@ -101,24 +101,37 @@ export class MemStorage implements IStorage {
     this.currentTestResultId = 1;
   }
 
-  async createChatMessage(insertMessage: InsertChatMessage): Promise<ChatMessage> {
+  async createChatMessage(insertMessage: InsertChatMessage, sessionKey: string = 'default'): Promise<ChatMessage> {
     const id = this.currentChatId++;
     const message: ChatMessage = {
       ...insertMessage,
       id,
       timestamp: new Date(),
+      context: insertMessage.context || null,
+      sessionKey: sessionKey,
     };
-    this.chatMessages.set(id, message);
+    
+    if (!this.chatMessages.has(sessionKey)) {
+      this.chatMessages.set(sessionKey, new Map());
+    }
+    this.chatMessages.get(sessionKey)!.set(id, message);
     return message;
   }
 
-  async getChatMessages(): Promise<ChatMessage[]> {
-    return Array.from(this.chatMessages.values())
+  async getChatMessages(sessionKey: string = 'default'): Promise<ChatMessage[]> {
+    const sessionMessages = this.chatMessages.get(sessionKey);
+    if (!sessionMessages) {
+      return [];
+    }
+    return Array.from(sessionMessages.values())
       .sort((a, b) => a.timestamp.getTime() - b.timestamp.getTime());
   }
 
-  async clearChatMessages(): Promise<void> {
-    this.chatMessages.clear();
+  async clearChatMessages(sessionKey: string = 'default'): Promise<void> {
+    const sessionMessages = this.chatMessages.get(sessionKey);
+    if (sessionMessages) {
+      sessionMessages.clear();
+    }
   }
 
   async createInstruction(insertInstruction: InsertInstruction): Promise<Instruction> {
@@ -380,20 +393,23 @@ export class MemStorage implements IStorage {
 
 // Database Storage Implementation
 export class DatabaseStorage implements IStorage {
-  async createChatMessage(insertMessage: InsertChatMessage): Promise<ChatMessage> {
+  async createChatMessage(insertMessage: InsertChatMessage, sessionKey: string = 'default'): Promise<ChatMessage> {
     const [message] = await db.insert(chatMessages).values({
       ...insertMessage,
-      context: insertMessage.context || null
+      context: insertMessage.context || null,
+      sessionKey: sessionKey
     }).returning();
     return message;
   }
 
-  async getChatMessages(): Promise<ChatMessage[]> {
-    return await db.select().from(chatMessages).orderBy(desc(chatMessages.timestamp));
+  async getChatMessages(sessionKey: string = 'default'): Promise<ChatMessage[]> {
+    return await db.select().from(chatMessages)
+      .where(eq(chatMessages.sessionKey, sessionKey))
+      .orderBy(desc(chatMessages.timestamp));
   }
 
-  async clearChatMessages(): Promise<void> {
-    await db.delete(chatMessages);
+  async clearChatMessages(sessionKey: string = 'default'): Promise<void> {
+    await db.delete(chatMessages).where(eq(chatMessages.sessionKey, sessionKey));
   }
 
   async createInstruction(insertInstruction: InsertInstruction): Promise<Instruction> {

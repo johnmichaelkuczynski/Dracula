@@ -9,6 +9,7 @@ export const chatMessages = pgTable("chat_messages", {
   model: text("model").notNull(),
   timestamp: timestamp("timestamp").defaultNow().notNull(),
   context: jsonb("context"),
+  sessionKey: text("session_key").notNull().default('default'),
 });
 
 export const instructions = pgTable("instructions", {
@@ -119,6 +120,7 @@ export const insertChatMessageSchema = createInsertSchema(chatMessages).pick({
   response: true,
   model: true,
   context: true,
+  sessionKey: true,
 });
 
 export const insertInstructionSchema = createInsertSchema(instructions).pick({
