@@ -1,223 +1,128 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on the complete Epistemology content (all 11 chapters)
+// Create a table of contents based on the Frankenstein content structure
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
     {
-      id: "section-1-0",
-      title: "1.0 The ambiguity of the word \"know\"",
+      id: "letter-1",
+      title: "Letter 1",
       level: 0
     },
     {
-      id: "section-1-1", 
-      title: "1.1 The philosophical meaning of the word \"know\"",
-      level: 1
-    },
-    {
-      id: "section-2-0",
-      title: "2.0 Knowledge as justified true belief",
+      id: "letter-2",
+      title: "Letter 2",
       level: 0
     },
     {
-      id: "section-2-1",
-      title: "2.1 What constitutes justification?",
-      level: 1
-    },
-    {
-      id: "section-2-2",
-      title: "2.2 Can testimony constitute a source of justification?",
-      level: 1
-    },
-    {
-      id: "section-2-2-1",
-      title: "2.2.1 A point concerning testimonial knowledge",
-      level: 2
-    },
-    {
-      id: "section-3-0",
-      title: "3.0 Knowledge as hyper-justified true belief",
+      id: "letter-3",
+      title: "Letter 3",
       level: 0
     },
     {
-      id: "section-3-1",
-      title: "3.1 Knowledge as non-accidentally justified true belief",
-      level: 1
-    },
-    {
-      id: "section-3-2",
-      title: "3.2 This position refined",
-      level: 1
-    },
-    {
-      id: "section-4-0",
-      title: "4.0 Conceptual (analytic) versus empirical (synthetic) knowledge",
+      id: "letter-4",
+      title: "Letter 4",
       level: 0
     },
     {
-      id: "section-4-1",
-      title: "4.1 More on the analytic-synthetic distinction",
-      level: 1
-    },
-    {
-      id: "section-5-0",
-      title: "5.0 Knowledge of specific facts versus knowledge of dependence-relations among facts",
+      id: "chapter-5",
+      title: "Chapter 5",
       level: 0
     },
     {
-      id: "section-6-0",
-      title: "6.0 Knowledge of the future, the past, and the merely possible",
+      id: "chapter-6",
+      title: "Chapter 6",
       level: 0
     },
     {
-      id: "section-6-1",
-      title: "6.1 Knowledge of the past",
-      level: 1
-    },
-    {
-      id: "section-6-2",
-      title: "6.2 Counterfactual knowledge",
-      level: 1
-    },
-    {
-      id: "section-7-0",
-      title: "7.0 Theoretical versus observational knowledge",
+      id: "chapter-7",
+      title: "Chapter 7",
       level: 0
     },
     {
-      id: "section-7-1",
-      title: "7.1 Is all knowledge theoretical?",
-      level: 1
-    },
-    {
-      id: "section-7-2",
-      title: "7.2 A priori versus a posteriori knowledge",
-      level: 1
-    },
-    {
-      id: "section-7-3",
-      title: "7.3 A second reason to think that perceptual knowledge is theoretical",
-      level: 1
-    },
-    {
-      id: "section-7-4",
-      title: "7.4 Inferential vs. theoretical knowledge",
-      level: 1
-    },
-    {
-      id: "section-7-4-1",
-      title: "7.4.1 Inferential vs. theoretical knowledge (continued)",
-      level: 2
-    },
-    {
-      id: "section-7-4-2",
-      title: "7.4.2 Rules vs. principles",
-      level: 2
-    },
-    {
-      id: "section-8-0",
-      title: "8.0 Knowledge of ourselves and others",
+      id: "chapter-8",
+      title: "Chapter 8",
       level: 0
     },
     {
-      id: "section-8-1",
-      title: "8.1 Self-knowledge",
-      level: 1
-    },
-    {
-      id: "section-8-2",
-      title: "8.2 Some limits to self-knowledge",
-      level: 1
-    },
-    {
-      id: "section-8-2-1",
-      title: "8.2.1 An important fact about consciousness",
-      level: 2
-    },
-    {
-      id: "section-8-2-2",
-      title: "8.2.2 An important fact about your belief that 1 + 1 = 2",
-      level: 2
-    },
-    {
-      id: "section-8-2-3",
-      title: "8.2.3 A consequence of this important fact: the existence of the unconscious",
-      level: 2
-    },
-    {
-      id: "section-9-0",
-      title: "9.0 Knowledge by acquaintance versus knowledge by description",
+      id: "chapter-9",
+      title: "Chapter 9",
       level: 0
     },
     {
-      id: "section-9-1",
-      title: "9.1 Theoretical knowledge as descriptive knowledge",
-      level: 1
-    },
-    {
-      id: "section-9-2",
-      title: "9.2 Perceptual knowledge as descriptive knowledge",
-      level: 1
-    },
-    {
-      id: "section-9-3",
-      title: "9.3 Procedural versus declarative knowledge",
-      level: 1
-    },
-    {
-      id: "section-10-0",
-      title: "10.0 Intuitive versus discursive knowledge",
+      id: "chapter-10",
+      title: "Chapter 10",
       level: 0
     },
     {
-      id: "section-10-1",
-      title: "10.1 How intuitive and discursive knowledge differ",
-      level: 1
-    },
-    {
-      id: "section-10-2",
-      title: "10.2 How intuitive and discursive knowledge differ (continued)",
-      level: 1
-    },
-    {
-      id: "section-10-3",
-      title: "10.3 The paradox of analysis",
-      level: 1
-    },
-    {
-      id: "section-11-0",
-      title: "11.0 Justification vs. discovery",
+      id: "chapter-11",
+      title: "Chapter 11",
       level: 0
     },
     {
-      id: "section-11-1",
-      title: "11.1 The connection between justification and discovery",
-      level: 1
+      id: "chapter-12",
+      title: "Chapter 12",
+      level: 0
     },
     {
-      id: "section-11-2",
-      title: "11.2 Discovery vs. prediscovery",
-      level: 1
+      id: "chapter-13",
+      title: "Chapter 13",
+      level: 0
     },
     {
-      id: "section-11-3",
-      title: "11.3 The roots of the problem",
-      level: 1
+      id: "chapter-14",
+      title: "Chapter 14",
+      level: 0
     },
     {
-      id: "section-11-3-1",
-      title: "11.3.1 (1) explained",
-      level: 2
+      id: "chapter-15",
+      title: "Chapter 15",
+      level: 0
     },
     {
-      id: "section-11-3-2",
-      title: "11.3.2 (2) explained",
-      level: 2
+      id: "chapter-16",
+      title: "Chapter 16",
+      level: 0
     },
     {
-      id: "section-11-3-3",
-      title: "11.3.3 (3) explained",
-      level: 2
+      id: "chapter-17",
+      title: "Chapter 17",
+      level: 0
+    },
+    {
+      id: "chapter-18",
+      title: "Chapter 18",
+      level: 0
+    },
+    {
+      id: "chapter-19",
+      title: "Chapter 19",
+      level: 0
+    },
+    {
+      id: "chapter-20",
+      title: "Chapter 20",
+      level: 0
+    },
+    {
+      id: "chapter-21",
+      title: "Chapter 21",
+      level: 0
+    },
+    {
+      id: "chapter-22",
+      title: "Chapter 22",
+      level: 0
+    },
+    {
+      id: "chapter-23",
+      title: "Chapter 23",
+      level: 0
+    },
+    {
+      id: "chapter-24",
+      title: "Chapter 24",
+      level: 0
     }
   ];
   
@@ -242,26 +147,51 @@ export default function NavigationSidebar() {
       console.log(`Found element by data-section-id: ${!!element}`);
     }
     
-    // If still not found, search in the document content area using the section's first few words
+    // If still not found, search for the actual Letter or Chapter content in the document
     if (!element) {
-      const section = paperContent.sections.find(s => s.id === id);
-      if (section) {
-        // Get the first line or two of the section content as search text
-        const firstLine = section.content.split('\n')[0].substring(0, 50);
-        console.log(`Searching for section content: ${firstLine}`);
+      const contentArea = document.querySelector('[data-document-content]');
+      if (contentArea) {
+        const allElements = contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div');
         
-        const contentArea = document.querySelector('[data-document-content]');
-        if (contentArea) {
-          const allElements = contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div');
-          for (let i = 0; i < allElements.length; i++) {
-            const el = allElements[i];
-            const textContent = el.textContent || '';
-            
-            // Look for elements containing the section content
-            if (textContent.includes(firstLine) && textContent.length > 50) {
-              element = el as HTMLElement;
-              console.log(`Found element by content search: ${el.tagName}`);
-              break;
+        // For letters and chapters, look for the actual heading text
+        const searchText = id.includes('letter-') ? `Letter ${id.split('-')[1]}` : `Chapter ${id.split('-')[1]}`;
+        console.log(`Searching for heading text: ${searchText}`);
+        
+        for (let i = 0; i < allElements.length; i++) {
+          const el = allElements[i];
+          const textContent = (el.textContent || '').trim();
+          
+          // Look for exact heading match
+          if (textContent === searchText) {
+            element = el as HTMLElement;
+            console.log(`Found element by heading search: ${el.tagName}#${el.id || 'no-id'}`);
+            break;
+          }
+        }
+        
+        // If we still can't find it, try searching in the content following the heading
+        if (!element) {
+          const section = paperContent.sections.find((s: any) => s.id === id);
+          if (section) {
+            // Look for content that appears after the heading
+            const contentLines = section.content.split('\n').filter(line => line.trim());
+            for (let line of contentLines.slice(1, 3)) { // Try first few non-empty lines after heading
+              if (line.trim().length > 20) {
+                const searchSnippet = line.trim().substring(0, 50);
+                console.log(`Searching for content snippet: ${searchSnippet}`);
+                
+                for (let i = 0; i < allElements.length; i++) {
+                  const el = allElements[i];
+                  const textContent = el.textContent || '';
+                  
+                  if (textContent.includes(searchSnippet) && textContent.length > 50) {
+                    element = el as HTMLElement;
+                    console.log(`Found element by content snippet: ${el.tagName}`);
+                    break;
+                  }
+                }
+                if (element) break;
+              }
             }
           }
         }

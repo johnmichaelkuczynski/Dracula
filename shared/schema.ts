@@ -232,18 +232,6 @@ export type InsertPodcast = z.infer<typeof insertPodcastSchema>;
 // AI Models
 export type AIModel = "deepseek" | "openai" | "anthropic" | "perplexity";
 
-export interface BookSection {
-  id: string;
-  title: string;
-  content: string;
-}
-
-export interface BookContent {
-  title: string;
-  author: string;
-  sections: BookSection[];
-}
-
 // Request schemas
 export const chatRequestSchema = z.object({
   message: z.string(),

@@ -179,8 +179,24 @@ export default function DocumentContent({
         .map(paragraph => {
           if (!paragraph.trim()) return '';
           
-          // Check if this is a numbered section heading (1.0, 2.0, 2.1, etc.)
+          // Check if this is a Letter or Chapter heading
           const trimmedParagraph = paragraph.trim();
+          const letterMatch = trimmedParagraph.match(/^Letter (\d+)$/);
+          const chapterMatch = trimmedParagraph.match(/^Chapter (\d+)$/);
+          
+          if (letterMatch) {
+            const [, number] = letterMatch;
+            const headingId = `letter-${number}`;
+            return `<h2 id="${headingId}" class="text-2xl font-bold mb-6 mt-10 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600 pb-2">${trimmedParagraph}</h2>`;
+          }
+          
+          if (chapterMatch) {
+            const [, number] = chapterMatch;
+            const headingId = `chapter-${number}`;
+            return `<h2 id="${headingId}" class="text-2xl font-bold mb-6 mt-10 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600 pb-2">${trimmedParagraph}</h2>`;
+          }
+          
+          // Check if this is a numbered section heading (1.0, 2.0, 2.1, etc.)
           const sectionMatch = trimmedParagraph.match(/^(\d+(?:\.\d+)*)\s+(.+)$/);
           
           if (sectionMatch) {

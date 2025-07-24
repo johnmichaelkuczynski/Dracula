@@ -1,3 +1,5 @@
+import { BookContent } from "./schema";
+
 export const bookContent: BookContent = {
   title: "Frankenstein;",
   author: "Mary Wollstonecraft Shelley",
@@ -9,7 +11,6 @@ export const bookContent: BookContent = {
 
  Letter 1
 
- 
  Letter 2
 
  Letter 3
@@ -68,6 +69,7 @@ export const bookContent: BookContent = {
 
  
  Chapter 24
+ 
 
 Letter 1
 
