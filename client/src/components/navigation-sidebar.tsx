@@ -1,127 +1,142 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on the Frankenstein content structure
+// Create a table of contents based on the Dracula content structure
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
     {
-      id: "letter-1",
-      title: "Letter 1",
+      id: "chapter-1",
+      title: "Chapter I: Jonathan Harker's Journal",
       level: 0
     },
     {
-      id: "letter-2",
-      title: "Letter 2",
+      id: "chapter-2",
+      title: "Chapter II: Jonathan Harker's Journal",
       level: 0
     },
     {
-      id: "letter-3",
-      title: "Letter 3",
+      id: "chapter-3",
+      title: "Chapter III: Jonathan Harker's Journal",
       level: 0
     },
     {
-      id: "letter-4",
-      title: "Letter 4",
+      id: "chapter-4",
+      title: "Chapter IV: Jonathan Harker's Journal",
       level: 0
     },
     {
       id: "chapter-5",
-      title: "Chapter 5",
+      title: "Chapter V: Letters—Lucy and Mina",
       level: 0
     },
     {
       id: "chapter-6",
-      title: "Chapter 6",
+      title: "Chapter VI: Mina Murray's Journal",
       level: 0
     },
     {
       id: "chapter-7",
-      title: "Chapter 7",
+      title: "Chapter VII: Cutting from \"The Dailygraph,\" 8 August",
       level: 0
     },
     {
       id: "chapter-8",
-      title: "Chapter 8",
+      title: "Chapter VIII: Mina Murray's Journal",
       level: 0
     },
     {
       id: "chapter-9",
-      title: "Chapter 9",
+      title: "Chapter IX: Mina Murray's Journal",
       level: 0
     },
     {
       id: "chapter-10",
-      title: "Chapter 10",
+      title: "Chapter X: Mina Murray's Journal",
       level: 0
     },
     {
       id: "chapter-11",
-      title: "Chapter 11",
+      title: "Chapter XI: Lucy Westenra's Diary",
       level: 0
     },
     {
       id: "chapter-12",
-      title: "Chapter 12",
+      title: "Chapter XII: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-13",
-      title: "Chapter 13",
+      title: "Chapter XIII: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-14",
-      title: "Chapter 14",
+      title: "Chapter XIV: Mina Harker's Journal",
       level: 0
     },
     {
       id: "chapter-15",
-      title: "Chapter 15",
+      title: "Chapter XV: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-16",
-      title: "Chapter 16",
+      title: "Chapter XVI: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-17",
-      title: "Chapter 17",
+      title: "Chapter XVII: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-18",
-      title: "Chapter 18",
+      title: "Chapter XVIII: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-19",
-      title: "Chapter 19",
+      title: "Chapter XIX: Jonathan Harker's Journal",
       level: 0
     },
     {
       id: "chapter-20",
-      title: "Chapter 20",
+      title: "Chapter XX: Jonathan Harker's Journal",
       level: 0
     },
     {
       id: "chapter-21",
-      title: "Chapter 21",
+      title: "Chapter XXI: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-22",
-      title: "Chapter 22",
+      title: "Chapter XXII: Jonathan Harker's Journal",
       level: 0
     },
     {
       id: "chapter-23",
-      title: "Chapter 23",
+      title: "Chapter XXIII: Dr. Seward's Diary",
       level: 0
     },
     {
       id: "chapter-24",
-      title: "Chapter 24",
+      title: "Chapter XXIV: Dr. Seward's Phonograph Diary, spoken by Van Helsing",
+      level: 0
+    },
+    {
+      id: "chapter-25",
+      title: "Chapter XXV: Dr. Seward's Diary",
+      level: 0
+    },
+    {
+      id: "chapter-26",
+      title: "Chapter XXVI: Dr. Seward's Diary",
+      level: 0
+    },
+    {
+      id: "chapter-27",
+      title: "Chapter XXVII: Mina Harker's Journal",
       level: 0
     }
   ];
@@ -153,8 +168,9 @@ export default function NavigationSidebar() {
       if (contentArea) {
         const allElements = contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div');
         
-        // For letters and chapters, look for the actual heading text
-        const searchText = id.includes('letter-') ? `Letter ${id.split('-')[1]}` : `Chapter ${id.split('-')[1]}`;
+        // For chapters, look for the actual heading text
+        const chapterNum = id.split('-')[1];
+        const searchText = `Chapter ${chapterNum.toUpperCase()}`;
         console.log(`Searching for heading text: ${searchText}`);
         
         for (let i = 0; i < allElements.length; i++) {

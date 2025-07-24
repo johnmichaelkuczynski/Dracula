@@ -26,7 +26,7 @@ import type { AIModel } from "@shared/schema";
 
 // Helper function to get full document content from bookContent
 function getFullDocumentContent(): string {
-  return bookContent.sections.map(section => `${section.title}\n\n${section.content}`).join('\n\n');
+  return bookContent.sections.map((section: any) => `${section.title}\n\n${section.content}`).join('\n\n');
 }
 
 export default function LivingBook() {

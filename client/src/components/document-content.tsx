@@ -179,20 +179,20 @@ export default function DocumentContent({
         .map(paragraph => {
           if (!paragraph.trim()) return '';
           
-          // Check if this is a Letter or Chapter heading
+          // Check if this is a Chapter heading (handling Roman numerals)
           const trimmedParagraph = paragraph.trim();
-          const letterMatch = trimmedParagraph.match(/^Letter (\d+)$/);
-          const chapterMatch = trimmedParagraph.match(/^Chapter (\d+)$/);
-          
-          if (letterMatch) {
-            const [, number] = letterMatch;
-            const headingId = `letter-${number}`;
-            return `<h2 id="${headingId}" class="text-2xl font-bold mb-6 mt-10 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600 pb-2">${trimmedParagraph}</h2>`;
-          }
+          const chapterMatch = trimmedParagraph.match(/^CHAPTER ([IVXLCDM]+)$/i);
           
           if (chapterMatch) {
-            const [, number] = chapterMatch;
-            const headingId = `chapter-${number}`;
+            const [, romanNum] = chapterMatch;
+            // Convert Roman numeral to Arabic for ID
+            const romanToArabic: Record<string, number> = {
+              'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6, 'VII': 7, 'VIII': 8, 'IX': 9, 'X': 10,
+              'XI': 11, 'XII': 12, 'XIII': 13, 'XIV': 14, 'XV': 15, 'XVI': 16, 'XVII': 17, 'XVIII': 18, 'XIX': 19, 'XX': 20,
+              'XXI': 21, 'XXII': 22, 'XXIII': 23, 'XXIV': 24, 'XXV': 25, 'XXVI': 26, 'XXVII': 27
+            };
+            const arabicNum = romanToArabic[romanNum.toUpperCase()] || romanNum;
+            const headingId = `chapter-${arabicNum}`;
             return `<h2 id="${headingId}" class="text-2xl font-bold mb-6 mt-10 text-slate-900 dark:text-slate-100 border-b border-slate-300 dark:border-slate-600 pb-2">${trimmedParagraph}</h2>`;
           }
           

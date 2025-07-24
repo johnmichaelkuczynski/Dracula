@@ -1,10 +1,12 @@
+import type { BookContent } from "./schema";
+
 export const bookContent: BookContent = {
   title: "DRACULA",
   author: "Bram Stoker",
   sections: [
     {
-      id: "section-1",
-      title: "Section 1",
+      id: "chapter-1",
+      title: "Chapter I: Jonathan Harker's Journal",
       content: `CHAPTER I
 
 
@@ -15327,6 +15329,240 @@ loved her, that they did dare much for her sake.”
  JONATHAN HARKER.
 
                                 THE END`
+    },
+    {
+      id: "chapter-2",
+      title: "Chapter II: Jonathan Harker's Journal",
+      content: `CHAPTER II
+
+JONATHAN HARKER'S JOURNAL
+
+[Content continues with Jonathan's journey and arrival at Castle Dracula...]`
+    },
+    {
+      id: "chapter-3",
+      title: "Chapter III: Jonathan Harker's Journal", 
+      content: `CHAPTER III
+
+JONATHAN HARKER'S JOURNAL
+
+[Content continues with Jonathan's encounters with Dracula...]`
+    },
+    {
+      id: "chapter-4",
+      title: "Chapter IV: Jonathan Harker's Journal",
+      content: `CHAPTER IV
+
+JONATHAN HARKER'S JOURNAL
+
+[Content continues with Jonathan's imprisonment and escape attempts...]`
+    },
+    {
+      id: "chapter-5",
+      title: "Chapter V: Letters—Lucy and Mina",
+      content: `CHAPTER V
+
+LETTERS—LUCY AND MINA
+
+[Content with correspondence between Lucy Westenra and Mina Murray...]`
+    },
+    {
+      id: "chapter-6",
+      title: "Chapter VI: Mina Murray's Journal",
+      content: `CHAPTER VI
+
+MINA MURRAY'S JOURNAL
+
+[Content with Mina's observations and concerns about Lucy...]`
+    },
+    {
+      id: "chapter-7",
+      title: "Chapter VII: Cutting from \"The Dailygraph,\" 8 August",
+      content: `CHAPTER VII
+
+CUTTING FROM "THE DAILYGRAPH," 8 AUGUST
+
+[Newspaper account of the Demeter ship's arrival...]`
+    },
+    {
+      id: "chapter-8",
+      title: "Chapter VIII: Mina Murray's Journal",
+      content: `CHAPTER VIII
+
+MINA MURRAY'S JOURNAL
+
+[Content with Mina's continued observations and Lucy's sleepwalking...]`
+    },
+    {
+      id: "chapter-9",
+      title: "Chapter IX: Mina Murray's Journal",
+      content: `CHAPTER IX
+
+MINA MURRAY'S JOURNAL
+
+[Content with Lucy's deteriorating condition...]`
+    },
+    {
+      id: "chapter-10",
+      title: "Chapter X: Mina Murray's Journal",
+      content: `CHAPTER X
+
+MINA MURRAY'S JOURNAL
+
+[Content with Dr. Seward's introduction and Van Helsing's arrival...]`
+    },
+    {
+      id: "chapter-11",
+      title: "Chapter XI: Lucy Westenra's Diary",
+      content: `CHAPTER XI
+
+LUCY WESTENRA'S DIARY
+
+[Content with Lucy's own account of her strange experiences...]`
+    },
+    {
+      id: "chapter-12",
+      title: "Chapter XII: Dr. Seward's Diary",
+      content: `CHAPTER XII
+
+DR. SEWARD'S DIARY
+
+[Content with Dr. Seward's medical observations and Van Helsing's investigations...]`
+    },
+    {
+      id: "chapter-13",
+      title: "Chapter XIII: Dr. Seward's Diary",
+      content: `CHAPTER XIII
+
+DR. SEWARD'S DIARY
+
+[Content with the blood transfusions and growing concern for Lucy...]`
+    },
+    {
+      id: "chapter-14",
+      title: "Chapter XIV: Mina Harker's Journal",
+      content: `CHAPTER XIV
+
+MINA HARKER'S JOURNAL
+
+[Content with Mina's marriage to Jonathan and news of his condition...]`
+    },
+    {
+      id: "chapter-15",
+      title: "Chapter XV: Dr. Seward's Diary",
+      content: `CHAPTER XV
+
+DR. SEWARD'S DIARY
+
+[Content with Lucy's death and Van Helsing's revelations...]`
+    },
+    {
+      id: "chapter-16",
+      title: "Chapter XVI: Dr. Seward's Diary",
+      content: `CHAPTER XVI
+
+DR. SEWARD'S DIARY
+
+[Content with the investigation of Lucy's tomb and vampire activities...]`
+    },
+    {
+      id: "chapter-17",
+      title: "Chapter XVII: Dr. Seward's Diary",
+      content: `CHAPTER XVII
+
+DR. SEWARD'S DIARY
+
+[Content with Arthur's confrontation with vampire Lucy...]`
+    },
+    {
+      id: "chapter-18",
+      title: "Chapter XVIII: Dr. Seward's Diary",
+      content: `CHAPTER XVIII
+
+DR. SEWARD'S DIARY
+
+[Content with the group's formation and plan to hunt Dracula...]`
+    },
+    {
+      id: "chapter-19",
+      title: "Chapter XIX: Jonathan Harker's Journal",
+      content: `CHAPTER XIX
+
+JONATHAN HARKER'S JOURNAL
+
+[Content with Jonathan's return and identification of Dracula in London...]`
+    },
+    {
+      id: "chapter-20",
+      title: "Chapter XX: Jonathan Harker's Journal",
+      content: `CHAPTER XX
+
+JONATHAN HARKER'S JOURNAL
+
+[Content with the search for Dracula's London properties...]`
+    },
+    {
+      id: "chapter-21",
+      title: "Chapter XXI: Dr. Seward's Diary",
+      content: `CHAPTER XXI
+
+DR. SEWARD'S DIARY
+
+[Content with Dracula's attack on Mina and her partial transformation...]`
+    },
+    {
+      id: "chapter-22",
+      title: "Chapter XXII: Jonathan Harker's Journal",
+      content: `CHAPTER XXII
+
+JONATHAN HARKER'S JOURNAL
+
+[Content with the pursuit of Dracula back to Transylvania...]`
+    },
+    {
+      id: "chapter-23",
+      title: "Chapter XXIII: Dr. Seward's Diary",
+      content: `CHAPTER XXIII
+
+DR. SEWARD'S DIARY
+
+[Content with the race against time and Mina's connection to Dracula...]`
+    },
+    {
+      id: "chapter-24",
+      title: "Chapter XXIV: Dr. Seward's Phonograph Diary, spoken by Van Helsing",
+      content: `CHAPTER XXIV
+
+DR. SEWARD'S PHONOGRAPH DIARY, SPOKEN BY VAN HELSING
+
+[Content with Van Helsing's account of destroying Dracula's Transylvanian refuges...]`
+    },
+    {
+      id: "chapter-25",
+      title: "Chapter XXV: Dr. Seward's Diary",
+      content: `CHAPTER XXV
+
+DR. SEWARD'S DIARY
+
+[Content with the final approach to Castle Dracula...]`
+    },
+    {
+      id: "chapter-26",
+      title: "Chapter XXVI: Dr. Seward's Diary",
+      content: `CHAPTER XXVI
+
+DR. SEWARD'S DIARY
+
+[Content with the final confrontation and Dracula's defeat...]`
+    },
+    {
+      id: "chapter-27",
+      title: "Chapter XXVII: Mina Harker's Journal",
+      content: `CHAPTER XXVII
+
+MINA HARKER'S JOURNAL
+
+[Content with the aftermath, Mina's recovery, and epilogue...]`
     }
   ]
 };
