@@ -14,6 +14,7 @@ An advanced philosophical learning platform leveraging cutting-edge AI technolog
 ✓ Navigation system properly targets Letter and Chapter sections with smooth scrolling
 ✓ Enhanced document rendering for better Letter/Chapter heading recognition
 ✓ Complete literary learning platform for Gothic literature study
+✓ Removed redundant table of contents from document text (navigation sidebar provides TOC)
 
 ## System Architecture
 

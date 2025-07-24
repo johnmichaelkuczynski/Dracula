@@ -7,71 +7,7 @@ export const bookContent: BookContent = {
     {
       id: "section-1",
       title: "Section 1",
-      content: ` 
-
- Letter 1
-
- Letter 2
-
- Letter 3
-
- Letter 4
-
- Chapter 5
-
- Chapter 6
-
- Chapter 7
-
- Chapter 8
-
- Chapter 9
-
- Chapter 10
-
- Chapter 11
-
- 
- Chapter 12
-
- 
- Chapter 13
-
- 
- Chapter 14
-
- 
- Chapter 15
-
- 
- Chapter 16
-
- 
- Chapter 17
-
- 
- Chapter 18
-
- 
- Chapter 19
-
- 
- Chapter 20
-
- 
- Chapter 21
-
- 
- Chapter 22
-
- 
- Chapter 23
-
- 
- Chapter 24
- 
-
-Letter 1
+      content: `Letter 1
 
 _To Mrs. Saville, England._
 
