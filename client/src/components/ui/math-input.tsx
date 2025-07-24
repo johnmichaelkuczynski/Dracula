@@ -12,6 +12,7 @@ interface MathInputProps {
   placeholder?: string;
   className?: string;
   showPreview?: boolean;
+  onSubmit?: (e?: React.FormEvent) => void;
 }
 
 export default function MathInput({ 
@@ -19,7 +20,8 @@ export default function MathInput({
   onChange, 
   placeholder = "Type your message or click the calculator icon for math notation...",
   className = "",
-  showPreview = true
+  showPreview = true,
+  onSubmit
 }: MathInputProps) {
   const [showPalette, setShowPalette] = useState(false);
   const [palettePosition, setPalettePosition] = useState({ x: 100, y: 100 });
@@ -150,7 +152,9 @@ export default function MathInput({
 
   // Create a hybrid display that shows both text and rendered math
   const createHybridDisplay = () => {
-    if (!showPreview || !value) return null;
+    // Only show preview when math notation is present (contains $ symbols)
+    const hasMathNotation = value.includes('$');
+    if (!showPreview || !value || !hasMathNotation) return null;
 
     // Split the content by $ delimiters to separate text and math
     const parts = value.split(/(\$[^$]+\$)/g);
@@ -214,9 +218,11 @@ export default function MathInput({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
-            // Prevent form submission on Enter key
             if (e.key === 'Enter' && !e.shiftKey) {
-              e.stopPropagation();
+              e.preventDefault();
+              if (onSubmit) {
+                onSubmit(e as any);
+              }
             }
           }}
           placeholder={placeholder}

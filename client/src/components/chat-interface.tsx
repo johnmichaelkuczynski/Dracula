@@ -322,10 +322,9 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
                     <div className="flex items-start space-x-2">
                       <User className="text-muted-foreground mt-1 w-4 h-4" />
                       <div className="flex-1">
-                        <div 
-                          className="text-base text-foreground"
-                          dangerouslySetInnerHTML={{ __html: renderMessageContent(chat.message) }}
-                        />
+                        <div className="text-base text-foreground">
+                          {typeof chat.message === 'string' ? chat.message : String(chat.message)}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -337,7 +336,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
                       <div className="flex-1">
                         <div 
                           className={`text-lg text-foreground prose prose-lg max-w-none chat-response ${mathMode ? 'math-enabled' : 'math-disabled'}`}
-                          dangerouslySetInnerHTML={renderMessageContent(chat.response)}
+                          dangerouslySetInnerHTML={renderMessageContent(typeof chat.response === 'string' ? chat.response : String(chat.response))}
                         />
                         {/* Export Controls */}
                         <div className="flex items-center space-x-2 mt-3 pt-2 border-t border-blue-200">
@@ -407,23 +406,17 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
             </div>
           )}
           
-          <form onSubmit={handleSubmit} onKeyDown={(e) => {
-            // Only submit on Shift+Enter, not just Enter
-            if (e.key === 'Enter' && !e.shiftKey) {
-              e.preventDefault();
-            } else if (e.key === 'Enter' && e.shiftKey) {
-              e.preventDefault();
-              handleSubmit(e as any);
-            }
-          }} className="space-y-3">
+          <form onSubmit={handleSubmit} className="space-y-3">
             <MathInput
               value={message}
               onChange={setMessage}
-              placeholder={selectedText ? "Ask about the selected text... Click the calculator icon for math notation" : "Ask a question about the document... Click the calculator icon for math notation"}
+              placeholder={selectedText ? "Ask about the selected text... Press Enter to send, Shift+Enter for new line" : "Ask a question about the document... Press Enter to send, Shift+Enter for new line"}
               className="min-h-[80px]"
-              showPreview={mathMode}
+              showPreview={true}
+              onSubmit={handleSubmit}
             />
-            <div className="flex justify-end">
+            {/* Send button hidden but kept for fallback */}
+            <div className="hidden">
               <Button 
                 type="submit" 
                 disabled={!message.trim() || chatMutation.isPending}
