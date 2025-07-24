@@ -34,17 +34,12 @@ function getModelDisplayName(model: AIModel): string {
 }
 
 function getPaperContext(): string {
-  const fullContent = getFullDocumentContent();
-  
   return `You are an AI assistant for an academic learning platform focused on Bram Stoker's novel "Dracula."
 
 This seminal Gothic horror novel tells the story of Count Dracula's attempt to move from Transylvania to England and the group of people who try to stop him, exploring themes of invasion, sexuality, modernity vs. tradition, and the nature of evil.
 
-CURRENT DOCUMENT CONTENT:
-${fullContent}
-
 You should help users understand:
-- The clash between ancient evil and modern Victorian society
+- The clash between ancient evil and modern Victorian society  
 - Victorian anxieties about foreign invasion and cultural contamination
 - The role of technology and science in confronting supernatural evil
 - Sexual desire, repression, and the "New Woman" in Victorian England
@@ -515,11 +510,12 @@ ${includeAnswerKey ? 'Please provide both the test questions AND a separate answ
 }
 
 export async function generateStudyGuide(model: AIModel, sourceText: string, instructions: string): Promise<{ guideContent: string }> {
-  const paperContext = getPaperContext();
-  
-  const systemPrompt = `${paperContext}
+  // Use shorter context for study guide generation to avoid token limits
+  const systemPrompt = `You are an AI assistant for an academic learning platform focused on Bram Stoker's novel "Dracula."
 
-You are helping create a comprehensive study guide based on the Dictionary of Analytic Philosophy content. Follow the user's specific instructions for study guide format, structure, and requirements.
+This seminal Gothic horror novel explores themes of invasion, sexuality, modernity vs. tradition, and the nature of evil in Victorian England.
+
+You are helping create a comprehensive study guide based on the provided Dracula content. Follow the user's specific instructions for study guide format, structure, and requirements.
 
 STUDY GUIDE GENERATION INSTRUCTIONS:
 - Create study materials that help understand the philosophical concepts and definitions
@@ -538,15 +534,18 @@ CRITICAL FORMATTING RULES:
 - Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 - Structure content clearly with proper section organization`;
 
+  // Limit source text to prevent token overflow - use first 12000 characters
+  const truncatedText = sourceText.length > 12000 ? sourceText.substring(0, 12000) + "..." : sourceText;
+  
   const fullPrompt = `Create a comprehensive study guide based on this content:
 
 SOURCE TEXT:
-${sourceText.substring(0, 8000)}
+${truncatedText}
 
 INSTRUCTIONS:
 ${instructions}
 
-Please provide a well-structured study guide that helps students understand and learn the key concepts.`;
+Please provide a well-structured study guide that helps students understand and learn the key concepts from this Gothic horror novel.`;
 
   try {
     let result: string;
@@ -592,11 +591,12 @@ Please provide a well-structured study guide that helps students understand and 
 }
 
 export async function generateStudentTest(model: AIModel, sourceText: string, instructions: string, questionTypes?: string[], questionCount?: number): Promise<{ testContent: string }> {
-  const paperContext = getPaperContext();
-  
-  const systemPrompt = `${paperContext}
+  // Use shorter context for test generation to avoid token limits
+  const systemPrompt = `You are an AI assistant for an academic learning platform focused on Bram Stoker's novel "Dracula."
 
-You are helping create a self-assessment test for students to check their understanding of the symbolic logic content. This is for student practice and self-evaluation, not formal grading.
+This seminal Gothic horror novel explores themes of invasion, sexuality, modernity vs. tradition, and the nature of evil in Victorian England.
+
+You are helping create a self-assessment test for students to check their understanding of the Dracula content. This is for student practice and self-evaluation, not formal grading.
 
 STUDENT TEST GENERATION INSTRUCTIONS:
 - Create questions that help students test their own understanding of logical concepts
@@ -667,10 +667,13 @@ FORMATTING REQUIREMENTS:
 ${typeInstructions}
 Thoroughly cover all major concepts, definitions, and principles from the source text. Generate questions that test understanding of different aspects and details throughout the entire passage. Format each question clearly with proper numbering and question type tags.`;
 
+  // Limit source text to prevent token overflow - use first 10000 characters
+  const truncatedText = sourceText.length > 10000 ? sourceText.substring(0, 10000) + "..." : sourceText;
+  
   const fullPrompt = `Create a student practice test based on this content:
 
 SOURCE TEXT:
-${sourceText.substring(0, 8000)}
+${truncatedText}
 
 INSTRUCTIONS:
 ${defaultInstructions}
