@@ -27,6 +27,8 @@ An advanced philosophical learning platform leveraging cutting-edge AI technolog
   - Eliminated incorrect references to "Empiricism and Its Limits" by J.-M. Kuczynski
   - Updated quiz and study guide generation prompts to focus on Gothic horror themes
   - All AI models now correctly understand they're analyzing Dracula content with Victorian anxieties
+  - VERIFIED WORKING: AI now responds correctly about "Dracula" instead of wrong book content
+  - Podcast generation confirmed working with Dracula themes (Jonathan Harker's Transylvania journey)
 
 ## System Architecture
 
