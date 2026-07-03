@@ -1,0 +1,1 @@
+- [Deployment NODE_ENV requirement](deployment-node-env.md) — prod site shows SSL/500 errors when deploy `run` command omits `NODE_ENV=production`, causing Vite dev middleware to boot against the built bundle.
